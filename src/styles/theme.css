@@ -1,0 +1,208 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #F8F8F6; /* Mist/Paper Warmth */
+  --foreground: #2D2D2A; /* Soft Charcoal */
+  --card: #FFFFFF;
+  --card-foreground: #2D2D2A;
+  --popover: #FFFFFF;
+  --popover-foreground: #2D2D2A;
+  --primary: #1F2937; /* Dark Charcoal */
+  --primary-foreground: #F8F8F6;
+  --secondary: #F4F4F2; /* Mist */
+  --secondary-foreground: #2D2D2A;
+  --muted: #EBEBE8; /* Darker Mist */
+  --muted-foreground: #595956; /* Darkened from #787875 for better contrast */
+  --accent: #DAE5D0; /* Sage Hint */
+  --accent-foreground: #2D2D2A;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: #E2E2DF; /* Warm Grey Border */
+  --input: transparent;
+  --input-background: #FFFFFF;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #DAE5D0;
+  --chart-1: #78909C;
+  --chart-2: #8D6E63;
+  --chart-3: #9CCC65;
+  --chart-4: #26A69A;
+  --chart-5: #FF7043;
+  --radius: 0.5rem;
+  
+  --sidebar: #F2F2F0; /* Slightly darker Mist for Sidebar */
+  --sidebar-foreground: #2D2D2A;
+  --sidebar-primary: #1F2937;
+  --sidebar-primary-foreground: #F8F8F6;
+  --sidebar-accent: #E5E5E2;
+  --sidebar-accent-foreground: #1F2937;
+  --sidebar-border: #E2E2DF;
+  --sidebar-ring: #DAE5D0;
+  
+  /* Claude-inspired Pastels */
+  --pastel-clay: #D7CEC7;
+  --pastel-sage: #DAE5D0;
+  --pastel-sand: #F5E6CA;
+  --pastel-mist: #F4F4F2;
+  --pastel-coral: #F2D2BD;
+  --pastel-blue: #D6E4E5;
+  
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-accent: "Space Grotesk", sans-serif;
+}
+
+.dark {
+  --background: #1a1a19;
+  --foreground: #F5F5F3;
+  --card: #1a1a19;
+  --card-foreground: #F5F5F3;
+  --popover: #1a1a19;
+  --popover-foreground: #F5F5F3;
+  --primary: #F5F5F3;
+  --primary-foreground: #1a1a19;
+  --secondary: #2a2a29;
+  --secondary-foreground: #F5F5F3;
+  --muted: #2a2a29;
+  --muted-foreground: #999999;
+  --accent: #2a2a29;
+  --accent-foreground: #F5F5F3;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #F5F5F3;
+  --border: #2a2a29;
+  --input: #2a2a29;
+  --ring: #d4d4d4;
+  --chart-1: #DAE5D0;
+  --chart-2: #D7CEC7;
+  --chart-3: #F5E6CA;
+  --chart-4: #D6E4E5;
+  --chart-5: #F2D2BD;
+  --sidebar: #151515;
+  --sidebar-foreground: #F5F5F3;
+  --sidebar-primary: #DAE5D0;
+  --sidebar-primary-foreground: #151515;
+  --sidebar-accent: #2a2a29;
+  --sidebar-accent-foreground: #F5F5F3;
+  --sidebar-border: #2a2a29;
+  --sidebar-ring: #d4d4d4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  --color-pastel-clay: var(--pastel-clay);
+  --color-pastel-sage: var(--pastel-sage);
+  --color-pastel-sand: var(--pastel-sand);
+  --color-pastel-mist: var(--pastel-mist);
+  --color-pastel-coral: var(--pastel-coral);
+  --color-pastel-blue: var(--pastel-blue);
+  
+  --font-sans: var(--font-sans);
+  --font-accent: var(--font-accent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em; /* Slight tightness for that Geist feel */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-accent);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
