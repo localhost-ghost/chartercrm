@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import {
@@ -71,6 +71,8 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
     <Tooltip>
       <TooltipTrigger asChild>
         <button
+          type="button"
+          aria-label={`Copy ${label}`}
           onClick={handleCopy}
           className="p-1 rounded hover:bg-muted/60 text-muted-foreground/50 hover:text-muted-foreground transition-colors"
         >
@@ -133,17 +135,30 @@ function LostReasonSelector({
   onCancel: () => void;
 }) {
   const [selectedReason, setSelectedReason] = useState<string | null>(null);
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    dialogRef.current?.focus();
+  }, []);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm">
-      <div className="bg-card border border-border rounded-xl shadow-xl w-[380px] overflow-hidden">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="bg-card border border-border rounded-xl shadow-xl w-[380px] overflow-hidden"
+      >
         <div className="px-5 py-4 border-b border-border/60">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
               <AlertTriangle className="h-3.5 w-3.5 text-gray-500" />
             </div>
             <div>
-              <h3 className="text-sm font-medium text-foreground">Mark as Lost</h3>
+              <h3 id={titleId} className="text-sm font-medium text-foreground">Mark as Lost</h3>
               <p className="text-[11px] text-muted-foreground mt-0.5">
                 Select a reason for losing this lead
               </p>
@@ -155,6 +170,7 @@ function LostReasonSelector({
           {LOST_REASONS.map((reason) => (
             <button
               key={reason}
+              type="button"
               onClick={() => setSelectedReason(reason)}
               className={cn(
                 "w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-xs transition-colors",
@@ -225,8 +241,9 @@ export function StatusSelector({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <button
+            type="button"
             className={cn(
-              "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-all hover:ring-2 hover:ring-ring/20",
+              "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-[color,background-color,box-shadow] hover:ring-2 hover:ring-ring/20",
               status.bg,
               status.text
             )}
@@ -254,6 +271,7 @@ export function StatusSelector({
                       return (
                         <button
                           key={subStatus}
+                          type="button"
                           onClick={() => handleStatusClick(subStatus)}
                           className={cn(
                             "flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs transition-colors text-left w-full ml-1",
@@ -306,8 +324,9 @@ export function PrioritySelector({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
+          type="button"
           className={cn(
-            "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium cursor-pointer transition-all hover:ring-2 hover:ring-ring/20",
+            "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium cursor-pointer transition-[color,background-color,box-shadow] hover:ring-2 hover:ring-ring/20",
             priorityCfg
               ? cn(priorityCfg.bg, priorityCfg.text)
               : "bg-muted/50 text-muted-foreground"
@@ -326,6 +345,7 @@ export function PrioritySelector({
             return (
               <button
                 key={priority}
+                type="button"
                 onClick={() => {
                   onPriorityChange(priority);
                   setOpen(false);

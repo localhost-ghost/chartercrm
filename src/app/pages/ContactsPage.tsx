@@ -102,7 +102,10 @@ export default function ContactsPage() {
             <div className="relative w-64">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input 
-                    placeholder="Search by name, company..." 
+                    name="contact-search"
+                    autoComplete="off"
+                    aria-label="Search contacts by name or company"
+                    placeholder="Search by name, company…" 
                     className="pl-9 h-9 bg-muted/30 border-muted"
                 />
             </div>
@@ -127,7 +130,11 @@ export default function ContactsPage() {
             <TableHeader className="bg-muted/20 sticky top-0 z-10 backdrop-blur-sm">
                 <TableRow className="hover:bg-transparent border-b border-border/60">
                     <TableHead className="w-[50px] pl-6">
-                        <input type="checkbox" className="translate-y-0.5 rounded border-gray-300" />
+                        <input
+                          type="checkbox"
+                          aria-label="Select all contacts"
+                          className="translate-y-0.5 rounded border-gray-300"
+                        />
                     </TableHead>
                     <TableHead className="min-w-[200px]">
                         <Button variant="ghost" size="sm" className="-ml-3 h-8 text-xs font-semibold hover:bg-transparent">
@@ -146,12 +153,19 @@ export default function ContactsPage() {
                 {contacts.map((contact) => (
                     <TableRow key={contact.id} className="group hover:bg-muted/30 border-b border-border/40">
                         <TableCell className="pl-6">
-                             <input type="checkbox" className="translate-y-0.5 rounded border-gray-300" />
+                             <input
+                               type="checkbox"
+                               aria-label={`Select contact ${contact.name}`}
+                               className="translate-y-0.5 rounded border-gray-300"
+                             />
                         </TableCell>
                         <TableCell>
                             <div className="flex items-center gap-3">
                                 <Avatar className="h-8 w-8">
-                                    <AvatarImage src={contact.avatar || undefined} />
+                                    <AvatarImage
+                                      src={contact.avatar || undefined}
+                                      alt={`${contact.name} avatar`}
+                                    />
                                     <AvatarFallback className="bg-pastel-blue text-xs font-medium text-blue-900">
                                         {contact.name.split(' ').map(n => n[0]).join('')}
                                     </AvatarFallback>
@@ -195,7 +209,12 @@ export default function ContactsPage() {
                             {contact.lastContact}
                         </TableCell>
                         <TableCell>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={`Open actions for ${contact.name}`}
+                              className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
                                 <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
                             </Button>
                         </TableCell>

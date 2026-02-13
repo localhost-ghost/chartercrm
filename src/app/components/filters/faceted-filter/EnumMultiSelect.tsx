@@ -26,7 +26,7 @@ export function EnumMultiSelect({
 
   const displayLabel =
     selected.length === 0
-      ? "Select..."
+      ? "Select…"
       : selected.length <= 2
         ? selected.join(", ")
         : `${selected[0]} +${selected.length - 1}`;
@@ -35,6 +35,8 @@ export function EnumMultiSelect({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
+          type="button"
+          aria-label={`Select ${field} values`}
           className={cn(
             "flex items-center justify-between w-full h-7 px-2 rounded-md border text-[11px] text-left transition-colors",
             "border-border/60 bg-background hover:bg-muted/20",

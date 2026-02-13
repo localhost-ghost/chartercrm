@@ -49,7 +49,7 @@ export function ConditionValueInput({
         }
       >
         <SelectTrigger style={{ height: "28px" }} className="text-[11px] border-border/60 bg-background shadow-none">
-          <SelectValue placeholder="Select..." />
+          <SelectValue placeholder="Select option…" />
         </SelectTrigger>
         <SelectContent>
           {options.map((opt) => (
@@ -65,6 +65,8 @@ export function ConditionValueInput({
   if (meta.type === "number") {
     return (
       <Input
+        name="filter-number-value"
+        autoComplete="off"
         type="number"
         value={condition.value === "" ? "" : String(condition.value)}
         onChange={(event) =>
@@ -74,7 +76,7 @@ export function ConditionValueInput({
               event.target.value === "" ? "" : Number(event.target.value),
           }))
         }
-        placeholder="Value..."
+        placeholder="e.g. 120…"
         style={{ height: "28px" }}
         className="text-[11px] border-border/60 bg-background shadow-none"
       />
@@ -83,13 +85,15 @@ export function ConditionValueInput({
 
   return (
     <Input
+      name="filter-text-value"
+      autoComplete="off"
       type="text"
       value={String(condition.value)}
       onChange={(event) =>
         onUpdate((current) => ({ ...current, value: event.target.value }))
       }
       placeholder={
-        meta.type === "date" ? "e.g. Nov, Dec 05..." : "Value..."
+        meta.type === "date" ? "e.g. Nov 05…" : "Value…"
       }
       style={{ height: "28px" }}
       className="text-[11px] border-border/60 bg-background shadow-none"

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -49,20 +49,90 @@ interface LeadsPageProps {
   onUpdateLead: (lead: Lead) => void;
 }
 
+function readQueryParam(key: string): string | null {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get(key);
+}
+
+function readJsonQueryParam<T>(key: string, fallback: T): T {
+  const raw = readQueryParam(key);
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
 export default function LeadsPage({ onAddLeadClick, leads, onUpdateLead }: LeadsPageProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [viewMode, setViewMode] = useState<'standard' | 'balanced'>('standard');
-  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState(() => readQueryParam("q") ?? "");
+  const [viewMode, setViewMode] = useState<'standard' | 'balanced'>(() => {
+    const view = readQueryParam("view");
+    return view === "balanced" ? "balanced" : "standard";
+  });
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(
+    () => readQueryParam("lead") ?? null
+  );
   
   // Universal structured filter state
-  const [filterGroups, setFilterGroups] = useState<FilterGroup[]>([]);
-  const [topLogic, setTopLogic] = useState<'and' | 'or'>('and');
+  const [filterGroups, setFilterGroups] = useState<FilterGroup[]>(
+    () => readJsonQueryParam<FilterGroup[]>("filters", [])
+  );
+  const [topLogic, setTopLogic] = useState<'and' | 'or'>(() => {
+    const logic = readQueryParam("logic");
+    return logic === "or" ? "or" : "and";
+  });
 
   // Sort state
-  const [sortRules, setSortRules] = useState<SortRule[]>([]);
+  const [sortRules, setSortRules] = useState<SortRule[]>(
+    () => readJsonQueryParam<SortRule[]>("sort", [])
+  );
 
   // Quick filter state
-  const [quickFilter, setQuickFilter] = useState<QuickFilterKey | null>(null);
+  const [quickFilter, setQuickFilter] = useState<QuickFilterKey | null>(() => {
+    const raw = readQueryParam("quick");
+    if (raw === "new" || raw === "in_progress" || raw === "closed") return raw;
+    return null;
+  });
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (searchQuery) url.searchParams.set("q", searchQuery);
+    else url.searchParams.delete("q");
+
+    if (viewMode !== "standard") url.searchParams.set("view", viewMode);
+    else url.searchParams.delete("view");
+
+    if (quickFilter) url.searchParams.set("quick", quickFilter);
+    else url.searchParams.delete("quick");
+
+    if (selectedLeadId) url.searchParams.set("lead", selectedLeadId);
+    else url.searchParams.delete("lead");
+
+    if (filterGroups.length > 0) {
+      url.searchParams.set("filters", JSON.stringify(filterGroups));
+      url.searchParams.set("logic", topLogic);
+    } else {
+      url.searchParams.delete("filters");
+      url.searchParams.delete("logic");
+    }
+
+    if (sortRules.length > 0) {
+      url.searchParams.set("sort", JSON.stringify(sortRules));
+    } else {
+      url.searchParams.delete("sort");
+    }
+
+    window.history.replaceState(null, "", `${url.pathname}?${url.searchParams.toString()}`);
+  }, [
+    filterGroups,
+    quickFilter,
+    searchQuery,
+    selectedLeadId,
+    sortRules,
+    topLogic,
+    viewMode,
+  ]);
 
   // Count active conditions
   const activeFilterCount = useMemo(() => {
@@ -140,6 +210,8 @@ export default function LeadsPage({ onAddLeadClick, leads, onUpdateLead }: Leads
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
+                    type="button"
+                    aria-label="Switch to standard table view"
                     onClick={() => setViewMode('standard')}
                     className={`p-1.5 transition-colors ${
                       viewMode === 'standard'
@@ -155,6 +227,8 @@ export default function LeadsPage({ onAddLeadClick, leads, onUpdateLead }: Leads
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button
+                    type="button"
+                    aria-label="Switch to balanced table view"
                     onClick={() => setViewMode('balanced')}
                     className={`p-1.5 transition-colors border-l border-border ${
                       viewMode === 'balanced'
@@ -173,7 +247,10 @@ export default function LeadsPage({ onAddLeadClick, leads, onUpdateLead }: Leads
             <div className="relative w-64">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input 
-                    placeholder="Search leads..." 
+                    name="lead-search"
+                    autoComplete="off"
+                    aria-label="Search leads"
+                    placeholder="Search leads…" 
                     className="pl-9 h-9 bg-muted/30 border-muted focus:bg-background transition-colors"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -199,6 +276,7 @@ export default function LeadsPage({ onAddLeadClick, leads, onUpdateLead }: Leads
                 return (
                   <button
                     key={qf.key}
+                    type="button"
                     onClick={() => setQuickFilter(isActive ? null : qf.key)}
                     className={cn(
                       "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[12px] font-medium transition-colors whitespace-nowrap",

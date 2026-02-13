@@ -24,7 +24,7 @@ export function SummaryChip({ condition, onRemove }: SummaryChipProps) {
       condition.value === "" ||
       (Array.isArray(condition.value) && condition.value.length === 0)
     ) {
-      return "...";
+      return "…";
     }
     if (Array.isArray(condition.value)) {
       return condition.value.length <= 2
@@ -50,6 +50,8 @@ export function SummaryChip({ condition, onRemove }: SummaryChipProps) {
         </span>
       )}
       <button
+        type="button"
+        aria-label="Remove filter summary"
         onClick={(event) => {
           event.stopPropagation();
           onRemove();

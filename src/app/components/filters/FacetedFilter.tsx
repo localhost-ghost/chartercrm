@@ -115,8 +115,9 @@ export function FacetedFilter({
       <Popover open={open} onOpenChange={handleOpenChange}>
         <PopoverTrigger asChild>
           <button
+            type="button"
             className={cn(
-              "inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs transition-all cursor-pointer",
+              "inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs transition-colors cursor-pointer",
               hasFilters
                 ? "bg-primary/5 border-primary/25 text-primary hover:bg-primary/10"
                 : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-foreground/20 hover:bg-muted/30"
@@ -138,6 +139,7 @@ export function FacetedFilter({
             </span>
             {conditions.length > 0 && (
               <button
+                type="button"
                 onClick={clearAll}
                 className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-destructive transition-colors"
               >
@@ -163,6 +165,7 @@ export function FacetedFilter({
 
           <div className="px-3 pb-3">
             <button
+              type="button"
               onClick={addCondition}
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors px-1.5 py-1 rounded-md hover:bg-primary/5"
             >
@@ -189,6 +192,7 @@ export function FacetedFilter({
             </span>
           ))}
           <button
+            type="button"
             onClick={clearAll}
             className="text-[11px] text-muted-foreground hover:text-destructive transition-colors flex-shrink-0 ml-0.5 px-1.5 py-0.5 rounded hover:bg-destructive/5"
           >

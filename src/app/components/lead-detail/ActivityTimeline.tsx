@@ -154,8 +154,9 @@ function ActivityEntry({ activity, isLast, onEmailClick }: { activity: Activity;
         {/* View thread link for emails */}
         {hasThread && (
           <button
+            type="button"
             onClick={() => onEmailClick?.(activity.threadId!)}
-            className="inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-md text-[11px] font-medium text-[#4A6D70] bg-[#D6E4E5]/30 hover:bg-[#D6E4E5]/50 border border-[#D6E4E5]/40 hover:border-[#D6E4E5]/60 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 mt-2 px-2 py-1 rounded-md text-[11px] font-medium text-[#4A6D70] bg-[#D6E4E5]/30 hover:bg-[#D6E4E5]/50 border border-[#D6E4E5]/40 hover:border-[#D6E4E5]/60 transition-colors cursor-pointer"
           >
             <ExternalLink className="h-3 w-3" />
             View thread
@@ -234,10 +235,12 @@ export function ActivityTimeline({ activities, onAddNote, onOpenThread }: Activi
         <div className="mx-5 mb-3 p-3 rounded-lg border border-border bg-card">
           <Textarea
             ref={textareaRef}
+            name="activity-note"
+            aria-label="Add note"
             value={noteText}
             onChange={e => setNoteText(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Write a note about this lead..."
+            placeholder="Write a note about this lead…"
             className="min-h-[72px] text-xs border-0 bg-transparent p-0 focus-visible:ring-0 resize-none"
           />
           <div className="flex items-center justify-between mt-2 pt-2 border-t border-border/40">

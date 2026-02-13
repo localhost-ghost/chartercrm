@@ -153,6 +153,16 @@ export function BalancedRows({
   onClearFilters,
   onLeadClick,
 }: BalancedRowsProps) {
+  const handleRowKeyDown = (
+    event: React.KeyboardEvent<HTMLTableRowElement>,
+    leadId: string
+  ) => {
+    if ((event.key === "Enter" || event.key === " ") && onLeadClick) {
+      event.preventDefault();
+      onLeadClick(leadId);
+    }
+  };
+
   return (
     <Table className="w-full">
       {/* Column widths: Lead | Activity | Status (auto) | Trip Details */}
@@ -200,8 +210,12 @@ export function BalancedRows({
             return (
               <TableRow
                 key={lead.id}
+                role="button"
+                tabIndex={0}
+                style={{ contentVisibility: "auto" }}
                 className="group hover:bg-muted/20 border-b border-border/30 transition-colors cursor-pointer"
                 onClick={() => onLeadClick?.(lead.id)}
+                onKeyDown={(event) => handleRowKeyDown(event, lead.id)}
               >
                 {/* Lead */}
                 <TableCell className="py-2.5 pr-9 pl-6 align-middle" style={{ gap: '36px' }}>

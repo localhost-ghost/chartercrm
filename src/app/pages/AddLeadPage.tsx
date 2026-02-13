@@ -1,6 +1,6 @@
-import React, { useState, useCallback, useEffect, useRef } from "react";
-import { format } from "date-fns";
+import React, { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { AlertCircle, ArrowLeft } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "../components/ui/button";
 import type { Lead } from "../components/table-variants/types";
 import { createNextLeadId, cleanOptionalString } from "../lib/lead-utils";
@@ -25,6 +25,16 @@ interface AddLeadPageProps {
   onCancel: () => void;
 }
 
+function formatCreatedAt(date: Date): string {
+  return new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "2-digit",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(date);
+}
+
 export default function AddLeadPage({
   onSubmit,
   existingLeadIds,
@@ -34,11 +44,40 @@ export default function AddLeadPage({
   const [errors, setErrors] = useState<{ field: FormField | "tags"; message: string }[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [classificationOpen, setClassificationOpen] = useState(false);
+  const [discardArmed, setDiscardArmed] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
+  const discardTimeoutRef = useRef<number | null>(null);
+  const isDirty = useMemo(
+    () => JSON.stringify(form) !== JSON.stringify(INITIAL_FORM),
+    [form]
+  );
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => nameRef.current?.focus(), 100);
+    const timeoutId = window.setTimeout(() => {
+      // Avoid forcing focus on coarse pointers (typically mobile).
+      if (window.matchMedia("(pointer: fine)").matches) {
+        nameRef.current?.focus();
+      }
+    }, 100);
     return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  useEffect(() => {
+    if (!isDirty) return;
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [isDirty]);
+
+  useEffect(() => {
+    return () => {
+      if (discardTimeoutRef.current) {
+        window.clearTimeout(discardTimeoutRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -98,7 +137,7 @@ export default function AddLeadPage({
       name: form.name.trim(),
       phone: formatPhoneNumber(form.phone.trim()),
       email: form.email.trim().toLowerCase(),
-      created: format(new Date(), "MMM dd, hh:mm a"),
+      created: formatCreatedAt(new Date()),
       tripType: form.tripType,
       tripStart,
       tripEnd,
@@ -116,6 +155,25 @@ export default function AddLeadPage({
     onSubmit(newLead);
   };
 
+  const handleCancel = () => {
+    if (isDirty && !discardArmed) {
+      setDiscardArmed(true);
+      toast.warning("Unsaved changes. Click Cancel again to discard.");
+      if (discardTimeoutRef.current) window.clearTimeout(discardTimeoutRef.current);
+      discardTimeoutRef.current = window.setTimeout(() => {
+        setDiscardArmed(false);
+      }, 4000);
+      return;
+    }
+
+    if (discardTimeoutRef.current) {
+      window.clearTimeout(discardTimeoutRef.current);
+      discardTimeoutRef.current = null;
+    }
+    setDiscardArmed(false);
+    onCancel();
+  };
+
   return (
     <div className="h-screen flex flex-col bg-background">
       <div className="border-b border-border bg-card">
@@ -123,7 +181,8 @@ export default function AddLeadPage({
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={onCancel}
+              aria-label="Go back to leads"
+              onClick={handleCancel}
               className="h-8 w-8 rounded-full border border-border bg-muted/20 hover:bg-muted/50 flex items-center justify-center transition-colors"
             >
               <ArrowLeft className="h-4 w-4 text-foreground" />
@@ -137,7 +196,7 @@ export default function AddLeadPage({
             </div>
 
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" onClick={onCancel} className="shadow-none">
+              <Button variant="outline" size="sm" onClick={handleCancel} className="shadow-none">
                 Cancel
               </Button>
               <Button
@@ -155,7 +214,10 @@ export default function AddLeadPage({
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-4xl mx-auto px-6 pt-6 pb-[90px]">
           {submitted && errors.length > 0 && (
-            <div className="mb-6 p-4 rounded-md border border-destructive/30 bg-destructive/5">
+            <div
+              className="mb-6 p-4 rounded-md border border-destructive/30 bg-destructive/5"
+              aria-live="polite"
+            >
               <p className="text-sm text-destructive flex items-center gap-2">
                 <AlertCircle className="h-4 w-4" />
                 {errors.length} {errors.length === 1 ? "field needs" : "fields need"} attention

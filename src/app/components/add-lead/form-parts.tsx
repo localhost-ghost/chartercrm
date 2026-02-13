@@ -47,9 +47,9 @@ export function TagInput({
   };
 
   return (
-    <div
+    <label
+      htmlFor="lead-tag-input"
       className="flex flex-wrap items-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-md border border-border bg-muted/20 focus-within:bg-background focus-within:ring-1 focus-within:ring-ring transition-colors cursor-text"
-      onClick={() => inputRef.current?.focus()}
     >
       {tags.map((tag, i) => (
         <span
@@ -59,6 +59,7 @@ export function TagInput({
           {tag}
           <button
             type="button"
+            aria-label={`Remove tag ${tag}`}
             onClick={(e) => {
               e.stopPropagation();
               onRemove(i);
@@ -70,7 +71,10 @@ export function TagInput({
         </span>
       ))}
       <input
+        id="lead-tag-input"
         ref={inputRef}
+        name="lead-tag-input"
+        autoComplete="off"
         type="text"
         value={input}
         onChange={(e) => setInput(e.target.value)}
@@ -83,9 +87,9 @@ export function TagInput({
             onRemove(tags.length - 1);
           }
         }}
-        placeholder={tags.length === 0 ? "Type and press Enter..." : ""}
+        placeholder={tags.length === 0 ? "Type and press Enter…" : ""}
         className="flex-1 min-w-[80px] bg-transparent text-xs outline-none placeholder:text-muted-foreground/50"
       />
-    </div>
+    </label>
   );
 }

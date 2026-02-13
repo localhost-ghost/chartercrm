@@ -51,9 +51,10 @@ export function ConditionRow({
           </span>
         ) : (
           <button
+            type="button"
             onClick={onToggleLogic}
             className={cn(
-              "text-[11px] font-semibold px-2 py-0.5 rounded-md border cursor-pointer transition-all",
+              "text-[11px] font-semibold px-2 py-0.5 rounded-md border cursor-pointer transition-colors",
               logic === "and"
                 ? "bg-pastel-sage/50 text-[#4A6741] border-pastel-sage hover:bg-pastel-sage/80"
                 : "bg-pastel-coral/50 text-[#8B5E3C] border-pastel-coral hover:bg-pastel-coral/80"
@@ -130,8 +131,10 @@ export function ConditionRow({
       </div>
 
       <button
+        type="button"
+        aria-label="Remove filter condition"
         onClick={onRemove}
-        className="flex-shrink-0 p-1 mt-0.5 rounded-md text-muted-foreground/40 hover:text-destructive hover:bg-destructive/5 opacity-0 group-hover/row:opacity-100 transition-all"
+        className="flex-shrink-0 p-1 mt-0.5 rounded-md text-muted-foreground/40 hover:text-destructive hover:bg-destructive/5 opacity-0 group-hover/row:opacity-100 transition-[opacity,color,background-color]"
       >
         <X className="h-3.5 w-3.5" />
       </button>

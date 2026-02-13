@@ -107,8 +107,9 @@ function DropdownSort({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
+          type="button"
           className={cn(
-            "inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs transition-all cursor-pointer",
+            "inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs transition-colors cursor-pointer",
             activeRule
               ? "bg-primary/5 border-primary/25 text-primary hover:bg-primary/10"
               : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-foreground/20 hover:bg-muted/30"
@@ -133,6 +134,7 @@ function DropdownSort({
           <span className="text-xs font-semibold text-foreground">Sort by</span>
           {activeRule && (
             <button
+              type="button"
               onClick={clearSort}
               className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-destructive transition-colors"
             >
@@ -151,6 +153,7 @@ function DropdownSort({
 
             return (
               <button
+                type="button"
                 key={field}
                 onClick={() => handleSelect(field)}
                 className={cn(
@@ -237,9 +240,10 @@ function PillsSort({
           <Tooltip key={field}>
             <TooltipTrigger asChild>
               <button
+                type="button"
                 onClick={() => handleClick(field)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[11px] font-medium transition-all cursor-pointer flex-shrink-0",
+                  "inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[11px] font-medium transition-colors cursor-pointer flex-shrink-0",
                   isActive
                     ? "bg-primary/8 border-primary/25 text-primary"
                     : "bg-background border-border/70 text-muted-foreground hover:text-foreground hover:border-foreground/20 hover:bg-muted/20"
@@ -323,8 +327,9 @@ function BuilderSort({
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <button
+          type="button"
           className={cn(
-            "inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs transition-all cursor-pointer",
+            "inline-flex items-center gap-2 h-8 px-3 rounded-lg border text-xs transition-colors cursor-pointer",
             hasSort
               ? "bg-primary/5 border-primary/25 text-primary hover:bg-primary/10"
               : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-foreground/20 hover:bg-muted/30"
@@ -345,6 +350,7 @@ function BuilderSort({
           <span className="text-xs font-semibold text-foreground">Sort rules</span>
           {rules.length > 0 && (
             <button
+              type="button"
               onClick={clearAll}
               className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-destructive transition-colors"
             >
@@ -395,13 +401,14 @@ function BuilderSort({
 
               {/* Direction toggle */}
               <button
+                type="button"
                 onClick={() =>
                   updateRule(idx, {
                     direction: rule.direction === "asc" ? "desc" : "asc",
                   })
                 }
                 className={cn(
-                  "inline-flex items-center gap-1 h-7 px-2 rounded-md border text-[11px] font-medium transition-all cursor-pointer flex-shrink-0",
+                  "inline-flex items-center gap-1 h-7 px-2 rounded-md border text-[11px] font-medium transition-colors cursor-pointer flex-shrink-0",
                   "border-border/60 bg-background hover:bg-muted/30 text-muted-foreground hover:text-foreground"
                 )}
               >
@@ -420,8 +427,9 @@ function BuilderSort({
 
               {/* Remove */}
               <button
+                type="button"
                 onClick={() => removeRule(idx)}
-                className="flex-shrink-0 p-1 rounded-md text-muted-foreground/40 hover:text-destructive hover:bg-destructive/5 opacity-0 group-hover/row:opacity-100 transition-all"
+                className="flex-shrink-0 p-1 rounded-md text-muted-foreground/40 hover:text-destructive hover:bg-destructive/5 opacity-0 group-hover/row:opacity-100 transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -433,6 +441,7 @@ function BuilderSort({
         {canAddMore && (
           <div className="px-3 pb-3">
             <button
+              type="button"
               onClick={addRule}
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors px-1.5 py-1 rounded-md hover:bg-primary/5"
             >

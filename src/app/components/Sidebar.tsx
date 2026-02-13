@@ -35,9 +35,10 @@ function StatusSegmentedBar({ status, onChange }: { status: AgentStatus; onChang
         return (
           <button
             key={s}
+            type="button"
             onClick={() => onChange(s)}
             className={cn(
-              "flex-1 flex items-center justify-center gap-1.5 py-1 rounded-md text-[10px] font-medium transition-all",
+              "flex-1 flex items-center justify-center gap-1.5 py-1 rounded-md text-[10px] font-medium transition-colors",
               isActive
                 ? cn("bg-background shadow-sm border border-border/60", meta.text)
                 : "text-muted-foreground/60 hover:text-muted-foreground"
@@ -86,7 +87,11 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="w-8 h-8 rounded-md flex items-center justify-center text-sidebar-foreground/70 hover:bg-sidebar-accent/50 transition-colors">
+                  <button
+                    type="button"
+                    aria-label="Open notifications"
+                    className="w-8 h-8 rounded-md flex items-center justify-center text-sidebar-foreground/70 hover:bg-sidebar-accent/50 transition-colors"
+                  >
                     <Bell className="h-4 w-4" />
                   </button>
                 </TooltipTrigger>
@@ -99,7 +104,12 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
                 <Bus className="h-5 w-5 flex-shrink-0" />
                 CharterFlow
               </h2>
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-sidebar-foreground/70 flex-shrink-0">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Open notifications"
+                className="h-8 w-8 text-sidebar-foreground/70 flex-shrink-0"
+              >
                 <Bell className="h-4 w-4" />
               </Button>
             </div>
@@ -111,7 +121,11 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div className="flex justify-center">
-                    <button className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shadow-sm border border-sidebar-border/50 text-sidebar-foreground">
+                    <button
+                      type="button"
+                      aria-label="Open leads"
+                      className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shadow-sm border border-sidebar-border/50 text-sidebar-foreground"
+                    >
                       <Users className="h-4 w-4" />
                     </button>
                   </div>
@@ -135,12 +149,14 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
           <div className="flex flex-col items-center gap-2">
             <Tooltip>
               <TooltipTrigger asChild>
-                <div
-                  className="h-8 w-8 rounded-full bg-sidebar-primary flex items-center justify-center text-sidebar-primary-foreground text-xs font-bold cursor-pointer hover:ring-2 hover:ring-sidebar-ring transition-all"
+                <button
+                  type="button"
+                  aria-label="Open profile"
+                  className="h-8 w-8 rounded-full bg-sidebar-primary flex items-center justify-center text-sidebar-primary-foreground text-xs font-bold cursor-pointer hover:ring-2 hover:ring-sidebar-ring transition-colors"
                   onClick={onProfileClick}
                 >
                   JD
-                </div>
+                </button>
               </TooltipTrigger>
               <TooltipContent side="right">
                 <p className="font-medium">John Doe</p>
@@ -160,7 +176,11 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <button className="w-8 h-8 rounded-md flex items-center justify-center text-muted-foreground hover:text-destructive transition-colors">
+                <button
+                  type="button"
+                  aria-label="Log out"
+                  className="w-8 h-8 rounded-md flex items-center justify-center text-muted-foreground hover:text-destructive transition-colors"
+                >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
               </TooltipTrigger>
@@ -170,7 +190,9 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
         ) : (
           /* ── Expanded bottom ── */
           <>
-            <div
+            <button
+              type="button"
+              aria-label="Open profile"
               className="flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent/50 border border-sidebar-border mb-1 cursor-pointer hover:bg-sidebar-accent/70 transition-colors"
               onClick={onProfileClick}
             >
@@ -182,7 +204,7 @@ export function Sidebar({ className, style, collapsed = false, onProfileClick, .
                 <p className="text-xs text-muted-foreground truncate whitespace-nowrap">Broker Agent</p>
               </div>
               <ChevronDown className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-            </div>
+            </button>
 
             <StatusSegmentedBar status={agentStatus} onChange={setAgentStatus} />
 

@@ -47,6 +47,8 @@ export function ProfileSidebar({
               <ImageWithFallback
                 src={AGENT.avatar}
                 alt={AGENT.name}
+                width={80}
+                height={80}
                 className="w-20 h-20 rounded-full border-[3px] border-card object-cover"
               />
               <div
@@ -56,7 +58,11 @@ export function ProfileSidebar({
                 )}
               />
               {isEditing && (
-                <button className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-sm">
+                <button
+                  type="button"
+                  aria-label="Change profile photo"
+                  className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-sm"
+                >
                   <Camera className="h-3 w-3" />
                 </button>
               )}
@@ -109,6 +115,12 @@ export function ProfileSidebar({
                 <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{label}</p>
                 {isEditing ? (
                   <Input
+                    id={`contact-${field}`}
+                    name={`contact-${field}`}
+                    autoComplete={
+                      field === "email" ? "email" : field === "phone" ? "tel" : "off"
+                    }
+                    spellCheck={field === "email" ? false : undefined}
                     defaultValue={value}
                     className="h-7 text-sm mt-0.5 px-2"
                   />
@@ -116,6 +128,8 @@ export function ProfileSidebar({
                   <div className="flex items-center gap-1.5">
                     <p className="text-sm text-foreground truncate">{value}</p>
                     <button
+                      type="button"
+                      aria-label={`Copy ${label}`}
                       onClick={() => onCopyToClipboard(value, field)}
                       className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 rounded hover:bg-muted/60"
                     >

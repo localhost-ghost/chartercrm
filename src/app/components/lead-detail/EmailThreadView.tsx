@@ -73,6 +73,8 @@ function CopyBtn({ text, label, size = "sm" }: { text: string; label: string; si
     <Tooltip>
       <TooltipTrigger asChild>
         <button
+          type="button"
+          aria-label={`Copy ${label}`}
           onClick={handleCopy}
           className={cn(
             "rounded transition-colors flex-shrink-0",
@@ -195,6 +197,7 @@ function ThreadEmailCard({
     >
       {/* Email header — always visible, clickable */}
       <button
+        type="button"
         onClick={() => setExpanded(!expanded)}
         className="w-full flex items-center gap-3 p-3.5 text-left hover:bg-muted/20 transition-colors rounded-lg"
       >
@@ -278,8 +281,9 @@ function ThreadEmailCard({
           {/* Actions row */}
           <div className="flex items-center justify-between px-3 pb-3">
             <button
+              type="button"
               onClick={() => { setIsReplying(true); }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-[#4A6D70] hover:bg-[#D6E4E5]/30 border border-transparent hover:border-[#D6E4E5]/50 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-[#4A6D70] hover:bg-[#D6E4E5]/30 border border-transparent hover:border-[#D6E4E5]/50 transition-colors cursor-pointer"
             >
               <Reply className="h-3 w-3" />
               Reply
@@ -307,10 +311,12 @@ function ThreadEmailCard({
               <div className="p-3.5">
                 <Textarea
                   ref={replyTextareaRef}
+                  name="thread-reply"
+                  aria-label="Reply message"
                   value={replyText}
                   onChange={e => setReplyText(e.target.value)}
                   onKeyDown={handleReplyKeyDown}
-                  placeholder="Write your reply..."
+                  placeholder="Write your reply…"
                   className="min-h-[88px] text-xs border-0 bg-transparent p-0 focus-visible:ring-0 resize-none"
                 />
               </div>
@@ -379,6 +385,8 @@ export function EmailThreadView({ thread, onBack, onSendReply }: EmailThreadView
         <div className="flex items-start gap-3 min-w-0">
           {/* Back button */}
           <button
+            type="button"
+            aria-label="Back to activity timeline"
             onClick={onBack}
             className="mt-0.5 p-1.5 rounded-md hover:bg-muted/60 text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
           >

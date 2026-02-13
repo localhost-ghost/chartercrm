@@ -61,6 +61,16 @@ interface GroupedRowsProps {
 }
 
 export function GroupedRows({ leads, onClearFilters, onLeadClick }: GroupedRowsProps) {
+  const handleRowKeyDown = (
+    event: React.KeyboardEvent<HTMLTableRowElement>,
+    leadId: string
+  ) => {
+    if ((event.key === "Enter" || event.key === " ") && onLeadClick) {
+      event.preventDefault();
+      onLeadClick(leadId);
+    }
+  };
+
   return (
     <Table>
       <TableHeader className="bg-muted/20 sticky top-0 z-10 backdrop-blur-sm">
@@ -93,8 +103,12 @@ export function GroupedRows({ leads, onClearFilters, onLeadClick }: GroupedRowsP
             return (
               <TableRow
                 key={lead.id}
+                role="button"
+                tabIndex={0}
+                style={{ contentVisibility: "auto" }}
                 className="group hover:bg-muted/20 border-b border-border/30 transition-colors cursor-pointer"
                 onClick={() => onLeadClick?.(lead.id)}
+                onKeyDown={(event) => handleRowKeyDown(event, lead.id)}
               >
                 {/* Avatar */}
                 <TableCell className="pl-5 align-top pt-3.5">

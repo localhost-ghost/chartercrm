@@ -157,7 +157,7 @@ export default function DesignSystemPage() {
                     <Button size="sm">Small</Button>
                     <Button>Default</Button>
                     <Button size="lg">Large</Button>
-                    <Button size="icon"><Plus className="h-4 w-4" /></Button>
+                    <Button size="icon" aria-label="Add item"><Plus className="h-4 w-4" /></Button>
                     <Button variant="outline" size="sm">
                       <Search className="h-4 w-4 mr-2" />
                       Search
@@ -270,7 +270,7 @@ export default function DesignSystemPage() {
                   </Label>
                   <div className="relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input id="demo-search" placeholder="Search leads..." className="pl-9" />
+                    <Input id="demo-search" placeholder="Search leads…" className="pl-9" />
                   </div>
                 </div>
               </div>

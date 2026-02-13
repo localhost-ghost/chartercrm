@@ -23,8 +23,19 @@ const SIDEBAR_EXPANDED = 240;
 
 type PageKey = "design" | "leads" | "profile" | "add-lead";
 
+const VALID_PAGES: PageKey[] = ["design", "leads", "profile", "add-lead"];
+
+function readInitialPage(): PageKey {
+  if (typeof window === "undefined") return "leads";
+  const page = new URLSearchParams(window.location.search).get("page");
+  if (page && VALID_PAGES.includes(page as PageKey)) {
+    return page as PageKey;
+  }
+  return "leads";
+}
+
 function App() {
-  const [currentPage, setCurrentPage] = useState<PageKey>("leads");
+  const [currentPage, setCurrentPage] = useState<PageKey>(readInitialPage);
   const [autoHovered, setAutoHovered] = useState(false);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [allLeads, setAllLeads] = useState<Lead[]>(INITIAL_LEADS);
@@ -44,6 +55,12 @@ function App() {
       if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", currentPage);
+    window.history.replaceState(null, "", `${url.pathname}?${url.searchParams.toString()}`);
+  }, [currentPage]);
 
   const handleAddLead = useCallback((lead: Lead) => {
     setAllLeads((prev) => [lead, ...prev]);
@@ -98,6 +115,13 @@ function App() {
   return (
     <TooltipProvider delayDuration={200}>
       <div className="flex min-h-screen w-full bg-background font-sans text-foreground">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] rounded bg-card px-3 py-2 text-sm shadow"
+        >
+          Skip to main content
+        </a>
+
         <div
           className="hidden md:block flex-shrink-0"
           style={{ width: SIDEBAR_COLLAPSED }}
@@ -121,11 +145,14 @@ function App() {
           />
         </div>
 
-        <main className="flex-1 overflow-hidden h-screen flex flex-col md:ml-0">
+        <main
+          id="main-content"
+          className="flex-1 overflow-hidden h-screen flex flex-col md:ml-0"
+        >
           <Suspense
             fallback={
               <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
-                Loading page...
+                Loading page…
               </div>
             }
           >

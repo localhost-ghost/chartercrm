@@ -68,6 +68,8 @@ export function AddLeadContactSection({
           <Input
             ref={nameRef}
             id="lead-name"
+            name="lead-name"
+            autoComplete="name"
             placeholder="e.g. Sarah Miller"
             value={form.name}
             onChange={(e) => updateField("name", e.target.value)}
@@ -83,7 +85,9 @@ export function AddLeadContactSection({
           </Label>
           <Input
             id="lead-phone"
+            name="lead-phone"
             type="tel"
+            autoComplete="tel"
             placeholder="(555) 123-4567"
             value={form.phone}
             onChange={(e) => updateField("phone", e.target.value)}
@@ -99,7 +103,10 @@ export function AddLeadContactSection({
           </Label>
           <Input
             id="lead-email"
+            name="lead-email"
             type="email"
+            autoComplete="email"
+            spellCheck={false}
             placeholder="sarah@company.com"
             value={form.email}
             onChange={(e) => updateField("email", e.target.value)}
@@ -156,6 +163,8 @@ export function AddLeadTripSection({
             </Label>
             <Input
               id="lead-from"
+              name="lead-from"
+              autoComplete="off"
               placeholder="SFO Airport, CA"
               value={form.fromLoc}
               onChange={(e) => updateField("fromLoc", e.target.value)}
@@ -170,6 +179,8 @@ export function AddLeadTripSection({
             </Label>
             <Input
               id="lead-to"
+              name="lead-to"
+              autoComplete="off"
               placeholder="Moscone Center, CA"
               value={form.toLoc}
               onChange={(e) => updateField("toLoc", e.target.value)}
@@ -187,7 +198,9 @@ export function AddLeadTripSection({
             </Label>
             <Input
               id="lead-traveldate"
+              name="lead-traveldate"
               type="date"
+              autoComplete="off"
               value={form.travelDate}
               onChange={(e) => updateField("travelDate", e.target.value)}
               className={inputClass("travelDate")}
@@ -201,7 +214,9 @@ export function AddLeadTripSection({
             </Label>
             <Input
               id="lead-pickuptime"
+              name="lead-pickuptime"
               type="time"
+              autoComplete="off"
               value={form.pickupTime}
               onChange={(e) => updateField("pickupTime", e.target.value)}
               className={inputClass("pickupTime")}
@@ -220,7 +235,9 @@ export function AddLeadTripSection({
                 </Label>
                 <Input
                   id="lead-returndate"
+                  name="lead-returndate"
                   type="date"
+                  autoComplete="off"
                   value={form.returnDate}
                   onChange={(e) => updateField("returnDate", e.target.value)}
                   className={inputClass("returnDate")}
@@ -238,7 +255,9 @@ export function AddLeadTripSection({
                 </Label>
                 <Input
                   id="lead-returntime"
+                  name="lead-returntime"
                   type="time"
+                  autoComplete="off"
                   value={form.returnTime}
                   onChange={(e) => updateField("returnTime", e.target.value)}
                   className={inputClass("returnTime")}
@@ -256,7 +275,9 @@ export function AddLeadTripSection({
           </Label>
           <Input
             id="lead-pax"
+            name="lead-pax"
             type="number"
+            autoComplete="off"
             min="1"
             max="500"
             placeholder="e.g. 45"
@@ -289,7 +310,7 @@ export function AddLeadPipelineSection({
           </Label>
           <Select value={form.source} onValueChange={(value) => updateField("source", value)}>
             <SelectTrigger id="lead-source" className={sourceClass}>
-              <SelectValue placeholder="Select source..." />
+              <SelectValue placeholder="Select source…" />
             </SelectTrigger>
             <SelectContent>
               {SOURCES.map((source) => (

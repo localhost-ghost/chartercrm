@@ -47,6 +47,17 @@ interface LeadDetailPageProps {
   onUpdateLead: (updatedLead: Lead) => void;
 }
 
+function formatActivityTimestamp(date: Date): string {
+  return new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(date);
+}
+
 export function LeadDetailPage({
   lead,
   onBack,
@@ -103,14 +114,7 @@ export function LeadDetailPage({
     const newActivity: Activity = {
       id: `a-${Date.now()}`,
       type: "status_change",
-      timestamp: new Date().toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      }),
+      timestamp: formatActivityTimestamp(new Date()),
       agent: "John Doe",
       content: "Status updated",
       fromStatus: oldStatus,
@@ -134,14 +138,7 @@ export function LeadDetailPage({
     const newActivity: Activity = {
       id: `a-${Date.now()}`,
       type: "status_change",
-      timestamp: new Date().toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      }),
+      timestamp: formatActivityTimestamp(new Date()),
       agent: "John Doe",
       content: `Marked as Lost: ${reason}`,
       fromStatus: oldStatus,
@@ -173,14 +170,7 @@ export function LeadDetailPage({
     const newActivity: Activity = {
       id: `a-${Date.now()}`,
       type: "note",
-      timestamp: new Date().toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      }),
+      timestamp: formatActivityTimestamp(new Date()),
       agent: "John Doe",
       content,
     };
@@ -213,14 +203,7 @@ export function LeadDetailPage({
       fromEmail: "john@charterflow.com",
       to: replyTo.name,
       toEmail: replyTo.email,
-      timestamp: new Date().toLocaleString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      }),
+      timestamp: formatActivityTimestamp(new Date()),
       content,
     };
 
@@ -268,7 +251,12 @@ export function LeadDetailPage({
         <div className="flex items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="outline" size="sm" className="h-7 w-7 p-0">
+              <Button
+                variant="outline"
+                size="sm"
+                aria-label={`Call ${lead.phone}`}
+                className="h-7 w-7 p-0"
+              >
                 <Phone className="h-3.5 w-3.5" />
               </Button>
             </TooltipTrigger>
@@ -279,7 +267,12 @@ export function LeadDetailPage({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="outline" size="sm" className="h-7 w-7 p-0">
+              <Button
+                variant="outline"
+                size="sm"
+                aria-label={`Email ${lead.email}`}
+                className="h-7 w-7 p-0"
+              >
                 <Mail className="h-3.5 w-3.5" />
               </Button>
             </TooltipTrigger>
@@ -290,7 +283,12 @@ export function LeadDetailPage({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="outline" size="sm" className="h-7 w-7 p-0">
+              <Button
+                variant="outline"
+                size="sm"
+                aria-label={`Text ${lead.phone}`}
+                className="h-7 w-7 p-0"
+              >
                 <MessageSquare className="h-3.5 w-3.5" />
               </Button>
             </TooltipTrigger>
